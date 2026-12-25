@@ -1,0 +1,3 @@
+# The same line endings on every computer. Windows needs its own kind in the launcher.
+* text=auto eol=lf
+*.cmd text eol=crlf

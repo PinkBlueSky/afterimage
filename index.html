@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterimage</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='19' cy='16' r='11' fill='%233a49a8'/%3E%3Ccircle cx='13' cy='16' r='11' fill='%23ff7d61'/%3E%3Cpath d='M16 5.4a11 11 0 0 1 0 21.2 11 11 0 0 1 0-21.2z' fill='%23fff0c9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<svg hidden>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5.5 6v12a.7.7 0 0 0 1.1.6L15 12.6V18h2.6V6H15v5.4L6.6 5.4a.7.7 0 0 0-1.1.6z" fill="currentColor"/></symbol>
+  <symbol id="i-previous" viewBox="0 0 24 24"><path d="M18.5 6v12a.7.7 0 0 1-1.1.6L9 12.6V18H6.4V6H9v5.4l8.4-6a.7.7 0 0 1 1.1.6z" fill="currentColor"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.2c5.6 0 6 10 11.6 10H21M3 17h3.2c1.9 0 3.2-1.2 4.2-2.7M13.6 9.7C14.6 8.2 15.9 7 17.8 7H21M18.2 4.2 21 7l-2.8 2.8M18.2 14.2 21 17l-2.8 2.8"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17.5 3 20.5 6l-3 3M3.5 11.5V9.5A3.5 3.5 0 0 1 7 6h13.5M6.5 21l-3-3 3-3M20.5 12.5v2A3.5 3.5 0 0 1 17 18H3.5"/></symbol>
+  <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="M17.5 3 20.5 6l-3 3M3.5 11.5V9.5A3.5 3.5 0 0 1 7 6h13.5M6.5 21l-3-3 3-3M20.5 12.5v2A3.5 3.5 0 0 1 17 18H3.5M10.9 10.7l1.5-1v5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.7l4.6 4.6M20.6 9.7 16 14.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.3 15.3 20 20"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 18.5v-13h6l2 2.5h9v10.5z"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 8h9M18.5 8H20M4 16h2.5M12 16h8M15.75 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM9.25 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM7 10h.01M10.5 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12M6.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-picture" viewBox="0 0 24 24"><path d="M3.5 4.5h17v15h-17zM4 17l5-5.5 4 4.5 2.5-2.5L20 18M15.5 10a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7L19.5 8.5M19.5 3.5v5h-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M5 9.5a7.5 7.5 0 0 1 13.2-1.3L20 10M20 5v5h-5M19 14.5a7.5 7.5 0 0 1-13.2 1.3L4 14M4 19v-5h5"/></symbol>
+</svg>
+
+<aside id="music" class="tray" aria-label="Music">
+  <header>
+    <h2>Music</h2><span id="songCount" class="count"></span>
+    <button id="songFolders" class="icon-button" popovertarget="folderMenu" title="Folders" aria-label="Folders"></button>
+    <button id="addMusic" class="icon-button" title="Add a music folder" aria-label="Add a music folder"></button>
+  </header>
+  <div class="find">
+    <label class="search"><span class="visually-hidden">Search music</span><input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"></label>
+    <label class="sort"><span class="visually-hidden">Sort by</span>
+      <select id="sort"><option value="artist">Artist</option><option value="title">Title</option><option value="album">Album</option><option value="newest">Newest</option><option value="folder">Folder</option></select>
+    </label>
+  </div>
+  <div class="notice" hidden><p></p><button class="button">Reconnect</button></div>
+  <div class="empty" id="noMusic" hidden>
+    <h3>No music yet</h3>
+    <p>Add the folder your songs are in, or drop files anywhere in this window.</p>
+    <button class="button" data-add="music">Add a music folder</button>
+    <button class="button" data-files="music">Choose files instead</button>
+  </div>
+  <div class="empty" id="noMatches" hidden><h3>No matches</h3><p></p><button class="button">Clear search</button></div>
+  <div id="songs" class="list" role="listbox" aria-label="Songs" tabindex="0"></div>
+  <p id="scan" class="scan" hidden></p>
+</aside>
+
+<main id="stage">
+  <canvas id="canvas"></canvas>
+  <div id="viewer" hidden></div>
+  <div id="axis" aria-hidden="true"></div>
+  <p id="noVisuals" class="message" hidden>This browser couldn't start WebGL 2, so the visuals are off. Music and pictures still work.</p>
+
+  <section id="welcome" hidden>
+    <h1 class="visually-hidden">Afterimage</h1>
+    <p>Plays your music and pictures, and turns them into visuals.</p>
+    <button id="demo" class="button primary">Try the demo</button>
+    <small>One song and three pictures, all made by this app. Nothing is downloaded.</small>
+  </section>
+
+  <nav class="strip" aria-label="Display">
+    <button id="toggleMusic" class="icon-button"></button>
+    <div class="switch" role="group" aria-label="Show">
+      <button data-view="visuals">Visuals</button><button data-view="picture">Picture</button>
+    </div>
+    <div id="scenes" class="scenes" role="group" aria-label="Scene"></div>
+    <div id="pictureTools" class="picture-tools" role="group" aria-label="Picture">
+      <button id="pictureBack" class="icon-button" title="Previous picture" aria-label="Previous picture"></button>
+      <span id="pictureName"></span>
+      <button id="pictureForward" class="icon-button" title="Next picture" aria-label="Next picture"></button>
+      <button id="fit" class="text-button" title="Fit to window (0)">Fit</button>
+      <button id="actual" class="text-button" title="Actual size">100%</button>
+      <button id="rotate" class="icon-button" title="Rotate" aria-label="Rotate"></button>
+    </div>
+    <span class="spring"></span>
+    <button id="settings" class="icon-button" popovertarget="settingsMenu" title="Visual settings" aria-label="Visual settings"></button>
+    <button id="keys" class="icon-button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"></button>
+    <button id="full" class="icon-button"></button>
+    <button id="togglePictures" class="icon-button"></button>
+  </nav>
+  <div id="toasts" role="status" aria-live="polite"></div>
+</main>
+
+<aside id="pictures" class="tray" aria-label="Pictures">
+  <header>
+    <h2>Pictures</h2><span id="pictureCount" class="count"></span>
+    <button id="pictureFolders" class="icon-button" popovertarget="folderMenu" title="Folders" aria-label="Folders"></button>
+    <button id="addPictures" class="icon-button" title="Add a picture folder" aria-label="Add a picture folder"></button>
+  </header>
+  <label class="slideshow">Slideshow
+    <select id="slideshow"><option value="off">Off</option><option value="beat">On the beat</option><option value="song">With each song</option><option value="5">Every 5 seconds</option><option value="10">Every 10 seconds</option><option value="30">Every 30 seconds</option></select>
+  </label>
+  <div class="notice" hidden><p></p><button class="button">Reconnect</button></div>
+  <div id="grid" class="list" role="listbox" aria-label="Pictures" tabindex="0"></div>
+  <div class="empty" id="noPictures" hidden>
+    <h3>No pictures yet</h3>
+    <p>The visuals use the song's cover until you add some. Add a folder, drop pictures in, or paste one.</p>
+    <button class="button" data-add="pictures">Add a picture folder</button>
+    <button class="button" data-files="pictures">Choose files instead</button>
+  </div>
+</aside>
+
+<footer id="deck" aria-label="Player">
+  <div class="wave"><canvas id="wave" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0"></canvas><span id="waveTip" hidden></span></div>
+  <div class="controls">
+    <button id="now" title="Show this song in the list" disabled>
+      <img id="cover" alt="" hidden><span class="names"><strong id="title">Nothing playing</strong><span id="artist"></span></span>
+    </button>
+    <div class="transport">
+      <button id="previous" class="icon-button big" title="Previous (P)" aria-label="Previous"></button>
+      <button id="play" class="play" title="Play (Space)" aria-label="Play"></button>
+      <button id="next" class="icon-button big" title="Next (N)" aria-label="Next"></button>
+    </div>
+    <div class="extras">
+      <span id="clock" class="clock"></span>
+      <button id="shuffle" class="icon-button toggle" title="Shuffle (S)" aria-label="Shuffle"></button>
+      <button id="repeat" class="icon-button toggle"></button>
+      <button id="mute" class="icon-button"></button>
+      <input id="volume" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+    </div>
+  </div>
+</footer>
+
+<div id="settingsMenu" class="menu" popover>
+  <h3>Colours</h3>
+  <div id="swatches" class="swatches" role="group" aria-label="Colours"></div>
+  <label class="field">Sensitivity <input id="sensitivity" type="range" min="-12" max="12" step="1"></label>
+  <label class="field">Change scene
+    <select id="autoScene"><option value="off">Never</option><option value="song">With each song</option><option value="60">Every minute</option></select>
+  </label>
+  <label class="field">Use pictures in the visuals <input id="showPicture" type="checkbox" class="toggle-box"></label>
+  <label class="field">Gentle motion <input id="calm" type="checkbox" class="toggle-box"></label>
+</div>
+
+<div id="folderMenu" class="menu" popover>
+  <h3>Folders</h3>
+  <ul id="folderList"></ul>
+  <div class="menu-actions">
+    <button class="button" data-add="music">Add music</button>
+    <button class="button" data-add="pictures">Add pictures</button>
+  </div>
+</div>
+
+<dialog id="shortcuts" aria-labelledby="shortcutsTitle">
+  <header><h2 id="shortcutsTitle">Keyboard shortcuts</h2><button class="icon-button" aria-label="Close"></button></header>
+  <dl></dl>
+</dialog>
+
+<div id="drop" hidden><p>Drop songs, pictures or whole folders</p></div>
+<input id="fileInput" type="file" multiple hidden>
+
+<script src="js/core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/color.js"></script>
+<script src="js/dsp.js"></script>
+<script src="js/tags.js"></script>
+<script src="js/library.js"></script>
+<script src="js/player.js"></script>
+<script src="js/pictures.js"></script>
+<script src="js/waveform.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/list.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
