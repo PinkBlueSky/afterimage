@@ -55,3 +55,7 @@ Bars, Ring, Scope, Orbit, Ridges, Kaleido, Melt, Dust and Spectrogram, on keys 1
 | `js/demo.js` | Composes the demo song and draws its pictures |
 
 To add a scene, add an entry to `SCENES` in `js/scenes.js`. Run the tests with `node --test tests/`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
